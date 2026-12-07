@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       conditions_ok: ${{ steps.cond.outputs.conditions_ok }}
-      reason:        ${{ steps.cond.outputs.reason }}
+      weather_snapshot: ${{ steps.cond.outputs.weather_snapshot }}
 
     steps:
       - uses: actions/checkout@v5
@@ -35,14 +35,20 @@ jobs:
         with:
           python-version: '3.12'
 
-      - run: pip install requests --quiet
+      - run: pip install requests astral==3.2 --quiet
 
-      - name: Tester le secours météo
-        run: python -m unittest discover -s kite-detector/scripts -p 'test_weather_fallback.py' -v
+      - name: Tester la vérification météo
+        run: |
+          python -m unittest discover -s kite-detector/scripts -p 'test_weather_fallback.py' -v
+          python -m unittest discover -s kite-detector/scripts -p 'test_yolo_weather.py' -v
 
       - name: Vérifier conditions
         id: cond
-        run: python kite-detector/scripts/check_conditions.py
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          printf 'Cron UTC : %s ; démarrage UTC : %s\n' "${SCHEDULE:-manuel}" "$(date -u +%FT%TZ)"
+          python kite-detector/scripts/check_conditions.py
 
   # ── Job 2 : inférence YOLO (uniquement si conditions OK) ───────────────────
   detect:
@@ -73,6 +79,8 @@ jobs:
           pip install ultralytics --quiet
 
       - name: Détecter les kites
+        env:
+          YOLO_WEATHER_SNAPSHOT: ${{ needs.check.outputs.weather_snapshot }}
         run: python kite-detector/scripts/infer_kite.py
 
       - name: Commit résultat

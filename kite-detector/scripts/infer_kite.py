@@ -4,12 +4,13 @@ Checks weather conditions and runs YOLO inference on the Berck webcams.
 Called by GitHub Actions.
 """
 import json
+import os
 import sys
 from datetime import timedelta
 from pathlib import Path
 
 import requests
-from kite_conditions import current_conditions, now_paris
+from kite_conditions import conditions_for_inference, now_paris
 
 BASE_DIR = Path(__file__).parent.parent
 MODEL_PATH = BASE_DIR / "models" / "kitesurf_v5.pt"
@@ -200,9 +201,9 @@ def detect_boxes(img_path, models):
 
 previous_status = load_previous_status()
 
-print(f"Fetch meteo Berck ({now.strftime('%H:%M')})...")
+print(f"Meteo Berck ({now.strftime('%H:%M')})...")
 try:
-    conditions = current_conditions(now)
+    conditions = conditions_for_inference(now, os.environ.get("YOLO_WEATHER_SNAPSHOT"))
 except requests.exceptions.RequestException:
     print("::error::Sources météo indisponibles : inférence non effectuée.")
     sys.exit(1)

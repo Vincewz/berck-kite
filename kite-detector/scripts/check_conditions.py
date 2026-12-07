@@ -1,13 +1,19 @@
 """
 Fast GitHub Actions gate for YOLO inference.
-Only installs requests; torch/ultralytics are installed later when this passes.
+Checks daylight locally before calling Open-Meteo or installing YOLO.
 """
+import json
 import os
 import sys
 
 import requests
+from astral import Observer
+from astral.sun import sunrise, sunset
 
-from kite_conditions import current_conditions, now_paris
+from kite_conditions import (
+    BERCK_LAT, BERCK_LON, PARIS_TZ, current_conditions, daylight_reason,
+    is_daylight_window, is_festival, now_paris,
+)
 
 
 def set_output(key, value):
@@ -15,11 +21,27 @@ def set_output(key, value):
     if github_output:
         with open(github_output, "a", encoding="utf-8") as handle:
             handle.write(f"{key}={value}\n")
-    print(f"  output: {key}={value}")
+    if key != "weather_snapshot":
+        print(f"  output: {key}={value}")
+
+
+def skip_detection(reason):
+    print(f"Conditions KO : {reason}")
+    set_output("conditions_ok", "false")
+    set_output("reason", reason)
+    sys.exit(0)
 
 
 now = now_paris()
-print(f"Verification conditions ({now.strftime('%H:%M')} Paris)...")
+print(f"Verification conditions ({now.isoformat()} Paris)...")
+if is_festival(now):
+    skip_detection("festival de cerfs-volants")
+
+berck = Observer(latitude=BERCK_LAT, longitude=BERCK_LON)
+dawn = sunrise(berck, date=now.date(), tzinfo=PARIS_TZ)
+dusk = sunset(berck, date=now.date(), tzinfo=PARIS_TZ)
+if not is_daylight_window(now, dawn, dusk):
+    skip_detection(daylight_reason(dawn, dusk) + " ; Open-Meteo non sollicité")
 
 try:
     conditions = current_conditions(now)
@@ -41,10 +63,12 @@ print(
 )
 
 if not conditions["ok"]:
-    print(f"Conditions KO : {conditions['reason']}")
-    set_output("conditions_ok", "false")
-    set_output("reason", conditions["reason"])
-else:
-    print("Conditions OK - lancement YOLO")
-    set_output("conditions_ok", "true")
-    set_output("reason", "ok")
+    skip_detection(conditions["reason"])
+
+print("Conditions OK - lancement YOLO")
+set_output("conditions_ok", "true")
+set_output("reason", "ok")
+set_output("weather_snapshot", json.dumps({
+    "checked_at": now.isoformat(),
+    "payload": conditions["payload"],
+}, separators=(",", ":")))

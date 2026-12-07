@@ -1,8 +1,9 @@
 """
 Shared weather and daylight rules for scraping and YOLO inference.
 """
+import json
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import requests
@@ -132,8 +133,22 @@ def weather_reasons(wind_kt, wind_dir, temp_c, rain_mm, require_temp=True):
 
 
 def current_conditions(now=None):
-    now = now or now_paris()
-    payload = current_weather_payload()
+    return conditions_from_payload(current_weather_payload(), now or now_paris())
+
+
+def conditions_for_inference(now, snapshot=None):
+    if snapshot:
+        data = json.loads(snapshot)
+        checked_at = datetime.fromisoformat(data["checked_at"])
+        age = now.astimezone(timezone.utc) - checked_at.astimezone(timezone.utc)
+        if checked_at.date() == now.date() and timedelta(0) <= age <= timedelta(minutes=20):
+            print("Réutilisation de la météo vérifiée par le job check.")
+            return conditions_from_payload(data["payload"], now)
+        print("Snapshot météo expiré ; nouvelle vérification.")
+    return current_conditions(now)
+
+
+def conditions_from_payload(payload, now):
     sunrise, sunset = sun_window_from_payload(payload)
     weather = payload["current"]
     wind_kt, wind_dir, temp_c, rain_mm = weather_values(weather)

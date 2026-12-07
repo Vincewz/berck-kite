@@ -3,13 +3,11 @@ import contextlib
 import importlib.util
 import io
 import json
-import os
 from pathlib import Path
 import runpy
-import sys
 import unittest
 from datetime import datetime, timedelta
-from unittest.mock import Mock, mock_open, patch
+from unittest.mock import Mock, patch
 from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
@@ -89,50 +87,6 @@ class CurrentWeatherFallbackTests(OfflineTestCase):
                 conditions.current_weather_payload()
         self.assertIs(raised.exception, final_error)
         self.assert_endpoints(fetch.call_args_list)
-
-
-class ConditionsGateTests(OfflineTestCase):
-    def run_gate(self, **mock_kwargs):
-        output_file = mock_open()
-        with (
-            patch.dict(sys.modules, {"kite_conditions": conditions}),
-            patch.object(conditions, "now_paris", return_value=NOW),
-            patch.object(conditions, "current_conditions", **mock_kwargs) as current,
-            patch.dict(os.environ, {"GITHUB_OUTPUT": "/unused/mock-output"}),
-            patch("builtins.open", output_file),
-        ):
-            try:
-                runpy.run_path(str(SCRIPTS / "check_conditions.py"), run_name="__main__")
-            except SystemExit as exc:
-                code = exc.code
-            else:
-                code = 0
-        current.assert_called_once_with(NOW)
-        writes = "".join(call.args[0] for call in output_file().write.call_args_list)
-        return code, writes
-
-    def test_unavailable_weather_exits_one(self):
-        code, writes = self.run_gate(side_effect=requests.Timeout("deux sources KO"))
-        self.assertEqual(code, 1)
-        self.assertIn("conditions_ok=false\n", writes)
-        self.assertIn("reason=API meteo indisponible\n", writes)
-        self.assertIn("::error::", self.stdout.getvalue())
-
-    def test_unfavorable_weather_exits_zero(self):
-        code, writes = self.run_gate(return_value={
-            "ok": False,
-            "reason": "vent insuffisant",
-            "wind_kt": 2.0,
-            "wind_dir": 270,
-            "temp_c": 10,
-            "rain_mm": 0,
-            "sunrise": NOW.replace(hour=8),
-            "sunset": NOW.replace(hour=17),
-        })
-        self.assertEqual(code, 0)
-        self.assertIn("conditions_ok=false\n", writes)
-        self.assertIn("reason=vent insuffisant\n", writes)
-        self.assertNotIn("::error::", self.stdout.getvalue())
 
 
 class ForecastFallbackTests(OfflineTestCase):

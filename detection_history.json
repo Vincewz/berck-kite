@@ -8789,5 +8789,33 @@
         "conf": 0.659
       }
     ]
+  },
+  {
+    "wind_kt": 13.2,
+    "wind_dir": 256,
+    "temp_c": 11.7,
+    "rain_mm": 0,
+    "timestamp": "2026-12-23T15:59:55.682717+01:00",
+    "camera": "mer",
+    "camera_label": "La Mer",
+    "kites_detected": 2,
+    "max_conf": 0.883,
+    "image_url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/mer/2026/12/23/15-30.jpg",
+    "boxes": [
+      {
+        "x1": 0.3105,
+        "y1": 0.4386,
+        "x2": 0.3244,
+        "y2": 0.4645,
+        "conf": 0.883
+      },
+      {
+        "x1": 0.5831,
+        "y1": 0.4153,
+        "x2": 0.5985,
+        "y2": 0.4416,
+        "conf": 0.734
+      }
+    ]
   }
 ]

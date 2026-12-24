@@ -1,52 +1,54 @@
 {
-  "timestamp": "2026-12-24T14:56:49.308462+01:00",
+  "timestamp": "2026-12-24T15:57:07.351661+01:00",
   "conditions_ok": true,
-  "wind_kt": 15.6,
-  "wind_dir": 237,
-  "temp_c": 11.3,
+  "wind_kt": 16.8,
+  "wind_dir": 235,
+  "temp_c": 11.2,
   "rain_mm": 0,
-  "kites_detected": 0,
+  "kites_detected": 1,
   "boxes": [
     {
-      "x1": 0.3105,
-      "y1": 0.4386,
-      "x2": 0.3244,
-      "y2": 0.4645,
-      "conf": 0.883
-    },
-    {
-      "x1": 0.5831,
-      "y1": 0.4153,
-      "x2": 0.5985,
-      "y2": 0.4416,
-      "conf": 0.734
+      "x1": 0.6829,
+      "y1": 0.4259,
+      "x2": 0.6977,
+      "y2": 0.4523,
+      "conf": 0.716
     }
   ],
-  "image_url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/mer/2026/12/23/15-30.jpg",
+  "image_url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/mer/2026/12/24/15-30.jpg",
   "last_kite": {
     "camera": "mer",
     "camera_label": "La Mer",
-    "timestamp": "2026-12-23T15:59:55.682717+01:00",
-    "image_url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/mer/2026/12/23/15-30.jpg",
-    "kites_detected": 2,
+    "timestamp": "2026-12-24T15:57:07.351661+01:00",
+    "image_url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/mer/2026/12/24/15-30.jpg",
+    "kites_detected": 1,
     "boxes": [
       {
-        "x1": 0.3105,
-        "y1": 0.4386,
-        "x2": 0.3244,
-        "y2": 0.4645,
-        "conf": 0.883
-      },
-      {
-        "x1": 0.5831,
-        "y1": 0.4153,
-        "x2": 0.5985,
-        "y2": 0.4416,
-        "conf": 0.734
+        "x1": 0.6829,
+        "y1": 0.4259,
+        "x2": 0.6977,
+        "y2": 0.4523,
+        "conf": 0.716
       }
     ]
   },
   "last_kites": [
+    {
+      "camera": "mer",
+      "camera_label": "La Mer",
+      "timestamp": "2026-12-24T15:57:07.351661+01:00",
+      "image_url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/mer/2026/12/24/15-30.jpg",
+      "kites_detected": 1,
+      "boxes": [
+        {
+          "x1": 0.6829,
+          "y1": 0.4259,
+          "x2": 0.6977,
+          "y2": 0.4523,
+          "conf": 0.716
+        }
+      ]
+    },
     {
       "camera": "mer",
       "camera_label": "La Mer",
@@ -90,22 +92,6 @@
           "x2": 0.2728,
           "y2": 0.4454,
           "conf": 0.659
-        }
-      ]
-    },
-    {
-      "camera": "mer",
-      "camera_label": "La Mer",
-      "timestamp": "2026-12-22T12:39:25.097102+01:00",
-      "image_url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/mer/2026/12/22/12-30.jpg",
-      "kites_detected": 1,
-      "boxes": [
-        {
-          "x1": 0.2206,
-          "y1": 0.4386,
-          "x2": 0.2346,
-          "y2": 0.4633,
-          "conf": 0.683
         }
       ]
     }

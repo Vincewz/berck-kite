@@ -1,9 +1,9 @@
 {
-  "timestamp": "2026-12-26T12:43:44.073275+01:00",
+  "timestamp": "2026-12-26T14:07:46.076593+01:00",
   "conditions_ok": true,
-  "wind_kt": 14.1,
-  "wind_dir": 213,
-  "temp_c": 10.4,
+  "wind_kt": 13.1,
+  "wind_dir": 205,
+  "temp_c": 10.5,
   "rain_mm": 0,
   "kites_detected": 0,
   "boxes": [

@@ -1,80 +1,90 @@
 {
-  "date": "2026-12-27",
-  "generated_at": "2026-12-27T12:40:16.122515+01:00",
-  "favorable_hours": [],
-  "kite_likely": false,
-  "windows": [],
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T14:52:31.680490+01:00",
+  "favorable_hours": [
+    "10:00",
+    "12:00",
+    "13:00"
+  ],
+  "kite_likely": true,
+  "windows": [
+    {
+      "start": "12:00",
+      "end": "13:00",
+      "hours": 2
+    }
+  ],
   "peak": {
-    "hour": "10:00",
-    "kt": 11.1,
-    "gkt": 19.4,
-    "dir": 232,
-    "temp": 9.6,
-    "favorable": false
+    "hour": "13:00",
+    "kt": 14.5,
+    "gkt": 23.5,
+    "dir": 282,
+    "temp": 11.8,
+    "favorable": true
   },
   "slots": [
     {
       "hour": "10:00",
-      "kt": 11.1,
-      "gkt": 19.4,
-      "dir": 232,
-      "temp": 9.6,
-      "favorable": false
+      "kt": 13.9,
+      "gkt": 24.5,
+      "dir": 289,
+      "temp": 11.4,
+      "favorable": true
     },
     {
       "hour": "11:00",
-      "kt": 7.9,
-      "gkt": 18.7,
-      "dir": 261,
-      "temp": 10.3,
+      "kt": 12.8,
+      "gkt": 23.5,
+      "dir": 283,
+      "temp": 11.4,
       "favorable": false
     },
     {
       "hour": "12:00",
-      "kt": 9.9,
-      "gkt": 16.1,
-      "dir": 276,
-      "temp": 10.7,
-      "favorable": false
+      "kt": 13.3,
+      "gkt": 21.8,
+      "dir": 285,
+      "temp": 11.6,
+      "favorable": true
     },
     {
       "hour": "13:00",
-      "kt": 9.4,
-      "gkt": 17.3,
-      "dir": 279,
-      "temp": 10.7,
-      "favorable": false
+      "kt": 14.5,
+      "gkt": 23.5,
+      "dir": 282,
+      "temp": 11.8,
+      "favorable": true
     },
     {
       "hour": "14:00",
-      "kt": 9.3,
-      "gkt": 16.1,
-      "dir": 287,
-      "temp": 10.2,
+      "kt": 11.7,
+      "gkt": 23.1,
+      "dir": 285,
+      "temp": 11.7,
       "favorable": false
     },
     {
       "hour": "15:00",
-      "kt": 5.8,
-      "gkt": 14.4,
-      "dir": 282,
-      "temp": 10.1,
+      "kt": 11.3,
+      "gkt": 19.7,
+      "dir": 286,
+      "temp": 11.3,
       "favorable": false
     },
     {
       "hour": "16:00",
-      "kt": 5.6,
-      "gkt": 10.3,
-      "dir": 272,
-      "temp": 10.4,
+      "kt": 10.1,
+      "gkt": 18.8,
+      "dir": 295,
+      "temp": 11.1,
       "favorable": false
     },
     {
       "hour": "17:00",
-      "kt": 7.6,
-      "gkt": 12.0,
-      "dir": 269,
-      "temp": 10.5,
+      "kt": 8.2,
+      "gkt": 15.9,
+      "dir": 310,
+      "temp": 10.6,
       "favorable": false
     }
   ],

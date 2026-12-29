@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-28T19:59:56.671430+01:00",
-  "sunrise": "2026-12-28T08:53:00+01:00",
+  "generated_at": "2026-12-29T17:31:18.920545+01:00",
+  "sunrise": "2026-12-29T08:53:00+01:00",
   "audio": "podcast/today.mp3",
   "video": "podcast/today.mp4",
-  "audio_duration_seconds": 45.485,
+  "audio_duration_seconds": 44.828,
   "frames": [
     {
       "camera": "baie-d-authie",
       "label": "Baie d'Authie",
       "source": "archive",
       "enhanced": false,
-      "url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/baie-d-authie/2026/12/28/large/09-00.jpg",
-      "captured_at": "2026-12-28T09:00:00+01:00",
+      "url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/baie-d-authie/2026/12/29/large/09-00.jpg",
+      "captured_at": "2026-12-29T09:00:00+01:00",
       "path": "podcast/video_frames/baie-d-authie.jpg"
     },
     {
@@ -19,8 +19,8 @@
       "label": "Entonnoir",
       "source": "archive",
       "enhanced": false,
-      "url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/entonnoir/2026/12/28/09-00.jpg",
-      "captured_at": "2026-12-28T09:00:00+01:00",
+      "url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/entonnoir/2026/12/29/09-00.jpg",
+      "captured_at": "2026-12-29T09:00:00+01:00",
       "path": "podcast/video_frames/entonnoir.jpg"
     },
     {
@@ -28,8 +28,8 @@
       "label": "Maritime",
       "source": "archive",
       "enhanced": false,
-      "url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/maritime/2026/12/28/09-15.jpg",
-      "captured_at": "2026-12-28T09:15:00+01:00",
+      "url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/maritime/2026/12/29/09-15.jpg",
+      "captured_at": "2026-12-29T09:15:00+01:00",
       "path": "podcast/video_frames/maritime.jpg"
     },
     {
@@ -37,8 +37,8 @@
       "label": "La Mer",
       "source": "archive",
       "enhanced": false,
-      "url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/mer/2026/12/28/08-30.jpg",
-      "captured_at": "2026-12-28T08:30:00+01:00",
+      "url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/mer/2026/12/29/08-30.jpg",
+      "captured_at": "2026-12-29T08:30:00+01:00",
       "path": "podcast/video_frames/mer.jpg"
     },
     {
@@ -46,8 +46,8 @@
       "label": "Poste de Secours",
       "source": "archive",
       "enhanced": false,
-      "url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/poste-de-secours/2026/12/28/08-45.jpg",
-      "captured_at": "2026-12-28T08:45:00+01:00",
+      "url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/poste-de-secours/2026/12/29/08-45.jpg",
+      "captured_at": "2026-12-29T08:45:00+01:00",
       "path": "podcast/video_frames/poste-de-secours.jpg"
     },
     {
@@ -55,8 +55,8 @@
       "label": "Eole",
       "source": "archive",
       "enhanced": false,
-      "url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/eole/2026/12/28/large/09-00.jpg",
-      "captured_at": "2026-12-28T09:00:00+01:00",
+      "url": "https://skaping.s3.gra.io.cloud.ovh.net/berck-sur-mer/eole/2026/12/29/large/09-00.jpg",
+      "captured_at": "2026-12-29T09:00:00+01:00",
       "path": "podcast/video_frames/eole.jpg"
     }
   ],

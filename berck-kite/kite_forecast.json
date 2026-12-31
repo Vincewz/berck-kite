@@ -1,91 +1,96 @@
 {
-  "date": "2026-12-30",
-  "generated_at": "2026-12-30T13:31:07.070928+01:00",
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T13:51:33.850547+01:00",
   "favorable_hours": [
     "10:00",
     "11:00",
-    "13:00"
+    "12:00",
+    "13:00",
+    "14:00",
+    "15:00",
+    "16:00",
+    "17:00"
   ],
   "kite_likely": true,
   "windows": [
     {
       "start": "10:00",
-      "end": "11:00",
-      "hours": 2
+      "end": "17:00",
+      "hours": 8
     }
   ],
   "peak": {
-    "hour": "10:00",
-    "kt": 17.7,
-    "gkt": 33.6,
-    "dir": 219,
-    "temp": 9.9,
+    "hour": "15:00",
+    "kt": 17.9,
+    "gkt": 32.7,
+    "dir": 266,
+    "temp": 9.0,
     "favorable": true
   },
   "slots": [
     {
       "hour": "10:00",
-      "kt": 17.7,
-      "gkt": 33.6,
-      "dir": 219,
-      "temp": 9.9,
+      "kt": 16.7,
+      "gkt": 27.8,
+      "dir": 271,
+      "temp": 8.7,
       "favorable": true
     },
     {
       "hour": "11:00",
-      "kt": 14.2,
-      "gkt": 29.2,
-      "dir": 234,
-      "temp": 10.4,
+      "kt": 15.0,
+      "gkt": 28.6,
+      "dir": 271,
+      "temp": 9.1,
       "favorable": true
     },
     {
       "hour": "12:00",
-      "kt": 12.1,
-      "gkt": 30.5,
-      "dir": 266,
-      "temp": 9.9,
-      "favorable": false
+      "kt": 14.0,
+      "gkt": 26.2,
+      "dir": 274,
+      "temp": 9.3,
+      "favorable": true
     },
     {
       "hour": "13:00",
-      "kt": 13.1,
-      "gkt": 21.4,
-      "dir": 235,
-      "temp": 10.3,
+      "kt": 15.3,
+      "gkt": 29.9,
+      "dir": 269,
+      "temp": 9.1,
       "favorable": true
     },
     {
       "hour": "14:00",
-      "kt": 11.0,
-      "gkt": 22.7,
-      "dir": 229,
-      "temp": 9.9,
-      "favorable": false
+      "kt": 17.4,
+      "gkt": 31.3,
+      "dir": 264,
+      "temp": 8.9,
+      "favorable": true
     },
     {
       "hour": "15:00",
-      "kt": 10.0,
-      "gkt": 26.0,
-      "dir": 226,
-      "temp": 9.8,
-      "favorable": false
+      "kt": 17.9,
+      "gkt": 32.7,
+      "dir": 266,
+      "temp": 9.0,
+      "favorable": true
     },
     {
       "hour": "16:00",
-      "kt": 10.7,
-      "gkt": 21.0,
-      "dir": 251,
-      "temp": 9.8,
-      "favorable": false
+      "kt": 17.0,
+      "gkt": 31.5,
+      "dir": 265,
+      "temp": 8.9,
+      "favorable": true
     },
     {
       "hour": "17:00",
-      "kt": 12.0,
-      "gkt": 19.8,
-      "dir": 262,
-      "temp": 8.7,
-      "favorable": false
+      "kt": 16.1,
+      "gkt": 30.5,
+      "dir": 268,
+      "temp": 8.8,
+      "favorable": true
     }
   ],
   "webcam_fetch_offset_min": 20
